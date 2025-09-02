@@ -16,10 +16,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_09_01_201737) do
 
   create_table "chats", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.bigint "itinerary_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["itinerary_id"], name: "index_chats_on_itinerary_id"
     t.index ["user_id"], name: "index_chats_on_user_id"
   end
 
@@ -29,8 +27,10 @@ ActiveRecord::Schema[7.1].define(version: 2025_09_01_201737) do
     t.text "content"
     t.integer "trip_duration"
     t.integer "how_many_people"
+    t.bigint "chat_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["chat_id"], name: "index_itineraries_on_chat_id"
   end
 
   create_table "messages", force: :cascade do |t|
@@ -53,7 +53,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_09_01_201737) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "chats", "itineraries"
   add_foreign_key "chats", "users"
+  add_foreign_key "itineraries", "chats"
   add_foreign_key "messages", "chats"
 end

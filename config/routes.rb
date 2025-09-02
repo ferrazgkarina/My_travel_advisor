@@ -1,11 +1,11 @@
 Rails.application.routes.draw do
   devise_for :users
   root to: "pages#home"
-  resources :itineraries do
-    resources :chats, only: [:index]
+  resources :chats do
+    resources :itineraries
   end
 
-  resources :chats, only: [:new, :create, :show] do
+  resources :chats, only: [:index, :new, :create, :show] do
     resources :messages, only: [:new, :create]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
