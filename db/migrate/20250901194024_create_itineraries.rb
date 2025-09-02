@@ -7,6 +7,7 @@ class CreateItineraries < ActiveRecord::Migration[7.1]
       t.integer :trip_duration
       t.integer :how_many_people
 
+      t.references :chat, null: false, foreign_key: true
       t.timestamps
     end
   end
